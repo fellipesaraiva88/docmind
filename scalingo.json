@@ -1,0 +1,35 @@
+{
+  "name": "docmind",
+  "description": "DocMind - Plataforma de gerenciamento de agentes IA com RAG",
+  "repository": "https://github.com/fellipesaraivabarbosa/docmind",
+  "logo": "https://docmind.app/logo.png",
+  "keywords": ["ai", "rag", "agents", "chat", "nodejs", "react"],
+  "env": {
+    "NODE_ENV": {
+      "value": "production"
+    },
+    "JWT_SECRET": {
+      "generator": "secret"
+    },
+    "JWT_EXPIRES_IN": {
+      "value": "7d"
+    },
+    "FRONTEND_URL": {
+      "description": "URL do frontend",
+      "value": "https://docmind.osc-fr1.scalingo.io"
+    }
+  },
+  "addons": [
+    "postgresql:postgresql-starter-512",
+    "redis:redis-starter-128"
+  ],
+  "scripts": {
+    "postdeploy": "npm run db:migrate --prefix backend"
+  },
+  "formation": {
+    "web": {
+      "amount": 1,
+      "size": "M"
+    }
+  }
+}
